@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>Une surprise pour Seynabou 🌊❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fond permanent : ciel, soleil, étoiles, mer, vagues, palmiers, oiseaux -->
+  <div id="scene">
+    <div id="sky"></div>
+    <div id="stars"></div>
+    <div id="sun"></div>
+    <div id="birds"></div>
+    <div id="hearts-layer"></div>
+    <div id="particles-layer"></div>
+
+    <svg id="palm-left" class="palm" viewBox="0 0 120 200" aria-hidden="true">
+      <path d="M55 200 C55 140 50 100 40 60" stroke="#173626" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#173626">
+        <path d="M40 60 C10 45 -5 55 5 75 C20 68 32 62 40 60Z"/>
+        <path d="M40 60 C15 30 25 10 45 15 C42 32 41 48 40 60Z"/>
+        <path d="M40 60 C55 20 75 15 85 30 C65 38 50 50 40 60Z"/>
+        <path d="M40 60 C60 65 78 80 72 100 C58 85 48 72 40 60Z"/>
+        <path d="M40 60 C22 78 8 95 18 112 C32 95 38 76 40 60Z"/>
+      </g>
+    </svg>
+    <svg id="palm-right" class="palm" viewBox="0 0 120 200" aria-hidden="true">
+      <path d="M65 200 C65 140 70 100 80 60" stroke="#173626" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#173626">
+        <path d="M80 60 C110 45 125 55 115 75 C100 68 88 62 80 60Z"/>
+        <path d="M80 60 C105 30 95 10 75 15 C78 32 79 48 80 60Z"/>
+        <path d="M80 60 C65 20 45 15 35 30 C55 38 70 50 80 60Z"/>
+        <path d="M80 60 C60 65 42 80 48 100 C62 85 72 72 80 60Z"/>
+        <path d="M80 60 C98 78 112 95 102 112 C88 95 82 76 80 60Z"/>
+      </g>
+    </svg>
+
+    <div id="waves">
+      <svg class="wave wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0,90 C240,150 480,30 720,80 C960,130 1200,40 1440,90 L1440,220 L0,220 Z"/></svg>
+      <svg class="wave wave-mid" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0,110 C220,60 460,150 720,100 C980,50 1220,140 1440,100 L1440,220 L0,220 Z"/></svg>
+      <svg class="wave wave-front" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0,130 C260,170 500,90 760,130 C1000,165 1220,110 1440,140 L1440,220 L0,220 Z"/></svg>
+    </div>
+    <div id="sand"></div>
+  </div>
+
+  <!-- Bouton musique -->
+  <button id="music-toggle" class="music-btn">🎵 MUSIQUE : OFF</button>
+  <audio id="bg-music" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ÉCRAN 1 : INTRODUCTION -->
+  <section id="screen-intro" class="screen active">
+    <div class="content step-in">
+      <p class="eyebrow">Une petite surprise pour toi… ❤️</p>
+      <h1 class="title-xl">Seynabou Ngom</h1>
+      <p class="subtitle">J'ai quelque chose à te demander…</p>
+      <button class="btn btn-glow" data-next="envelope">💌 DÉCOUVRIR MA SURPRISE</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 2 : L'ENVELOPPE -->
+  <section id="screen-envelope" class="screen">
+    <div class="content step-in">
+      <div id="envelope" class="envelope" role="button" tabindex="0">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">💌</div>
+        <div class="env-flap"></div>
+        <div class="env-front-left"></div>
+        <div class="env-front-right"></div>
+        <span class="env-label">Pour Seynabou ❤️</span>
+      </div>
+      <p class="subtitle" style="margin-top:28px;">Clique sur l'enveloppe pour l'ouvrir</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 : LA LETTRE -->
+  <section id="screen-letter" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <p id="letter-text" class="letter-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 4 : LA PLAGE -->
+  <section id="screen-beach" class="screen">
+    <div class="content step-in">
+      <div id="beach-lines" class="beach-lines"></div>
+      <div id="jetski-approach" class="jetski-approach">
+        <div class="jetski-svg-wrap">
+          <svg viewBox="0 0 220 120"><use href="#jetski-shape"/></svg>
+        </div>
+        <div class="wake"></div>
+      </div>
+      <button id="beach-continue" class="btn btn-primary hidden" data-next="question">Continuer ➜</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 5 : LA QUESTION -->
+  <section id="screen-question" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <p class="eyebrow eyebrow-dark">La question</p>
+        <h2 class="title-md">Seynabou, j'ai une question pour toi… ❤️</h2>
+        <h3 class="title-question">VEUX-TU VENIR À LA PLAGE AVEC MOI POUR FAIRE DU JET-SKI ? 🏖️🌊🛥️</h3>
+        <div class="btn-row">
+          <button id="yes-btn" class="btn btn-primary">😍 OUI, ÉVIDEMMENT !</button>
+          <button id="no-btn" class="btn btn-ghost">🙈 NON…</button>
+        </div>
+        <p id="tease-text" class="tease-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN MINI-JEU -->
+  <section id="screen-minigame" class="screen">
+    <div class="content step-in">
+      <h2 class="title-md">ATTRAPE LE JET-SKI 🛥️</h2>
+      <p class="subtitle">Clique sur le jet-ski avant qu'il ne s'échappe !</p>
+      <p class="score-text">Score : <span id="score-value">0</span> / 50</p>
+      <div id="game-area" class="game-area">
+        <div id="game-jetski" class="game-jetski">🛥️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN GAGNÉ / CADEAU -->
+  <section id="screen-won" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <h2 class="title-xl win-title">TU AS GAGNÉ ! 🎉</h2>
+        <p id="gift-suspense" class="subtitle" style="margin-top:18px;">Ton cadeau est…</p>
+        <p id="gift-reveal" class="title-md gift-reveal hidden">UNE SORTIE À LA PLAGE AVEC MOI ❤️🌊🛥️</p>
+        <button id="accept-btn" class="btn btn-primary hidden" style="margin-top:24px;">❤️ J'ACCEPTE !</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN CÉLÉBRATION -->
+  <section id="screen-celebration" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <h2 class="title-xl win-title">OUIIIII 😍❤️</h2>
+        <p id="celeb-line2" class="subtitle celeb-line hidden">Je savais que tu allais dire oui 😌</p>
+        <p id="celeb-line3" class="subtitle celeb-line hidden">Prépare-toi pour une journée pleine de soleil, de mer, de rires et de sensations fortes ! 🌊🛥️☀️</p>
+        <button id="celebration-next" class="btn btn-primary hidden" style="margin-top:24px;" data-next="programme">Voir notre programme 🗓️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN PROGRAMME -->
+  <section id="screen-programme" class="screen">
+    <div class="content step-in">
+      <h2 class="title-md" style="color:#fff;">🌊 NOTRE JOURNÉE</h2>
+      <div id="timeline" class="timeline"></div>
+      <button class="btn btn-primary" data-next="final" style="margin-top:10px;">Continuer ➜</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN FINAL -->
+  <section id="screen-final" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <h2 class="title-md">Rendez-vous à la plage, Seynabou Ngom 🌊❤️</h2>
+        <div id="final-lines" class="final-lines"></div>
+        <button id="final-accept" class="btn btn-primary hidden" style="margin-top:22px;">❤️ J'ACCEPTE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN OFFICIEL -->
+  <section id="screen-official" class="screen">
+    <div class="content step-in">
+      <div class="glass-card">
+        <h2 class="title-xl win-title">C'EST OFFICIEL ! ❤️🎉</h2>
+        <p id="official-line2" class="subtitle celeb-line hidden">Notre aventure commence… 🛥️🌊</p>
+        <p id="official-line3" class="title-md celeb-line hidden" style="margin-top:14px;">J'ai hâte de vivre cette journée avec toi, Seynabou ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bibliothèque de formes SVG réutilisées -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <g id="jetski-shape">
+        <ellipse cx="60" cy="102" rx="70" ry="9" fill="#fff" opacity="0.3"/>
+        <path d="M20 78 C10 70 20 55 45 55 L150 55 C175 55 185 70 168 82 C150 94 120 96 95 96 C65 96 32 88 20 78Z" fill="#ff5d7d"/>
+        <path d="M45 55 L150 55 C160 55 168 58 173 63 L45 63 C40 60 42 57 45 55Z" fill="#ffe8c9"/>
+        <path d="M100 55 L112 30 C114 27 118 27 119 31 L122 55Z" fill="#1f2a52"/>
+        <circle cx="150" cy="66" r="9" fill="#ffd98a" stroke="#1f2a52" stroke-width="2"/>
+        <path d="M20 78 C0 84 -8 92 4 96 C16 100 30 92 30 84Z" fill="#fff" opacity="0.85"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
